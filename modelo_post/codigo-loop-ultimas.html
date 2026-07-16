@@ -1,0 +1,13 @@
+<div class="ultimas-grid">
+<Loop type=post category=current orderby=date order=desc count=4>
+  <div class=card-ultimas>
+    <p class=date-card-ultimas>
+      <Date format=d/m/Y>
+        <Field publish_date />
+      </Date>
+    </p><a href="{Field url}"><p class=title-card-ultimas>
+        <Field title />
+      </p></a>
+  </div><!--card-ultimas-->
+</Loop>
+</div>

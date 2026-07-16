@@ -1,0 +1,112 @@
+<!--
+  TEMPLATE GENÉRICO PARA EXIBIR GRUPOS DE TABELAS/ARQUIVOS
+  Este modelo pode ser reutilizado em outros projetos alterando apenas os dados abaixo.
+-->
+
+<!-- CONFIGURAÇÃO GERAL -->
+<List name="itens-principais">
+  <Item>Categoria 1</Item>
+  <Item>Categoria 2</Item>
+  <Item>Categoria 3</Item>
+</List>
+
+<List name="rotulos-porcentagem">
+  <Item>com 0% de issqn</Item>
+  <Item>com 1% de issqn</Item>
+  <Item>com 1,5% de issqn</Item>
+  <Item>com 2% de issqn</Item>
+  <Item>com 2,5% de issqn</Item>
+  <Item>com 3% de issqn</Item>
+  <Item>com 3,5% de issqn</Item>
+  <Item>com 4% de issqn</Item>
+  <Item>com 4,5% de issqn</Item>
+  <Item>com 5% de issqn</Item>
+</List>
+
+<List name="identificadores-porcentagem">
+  <Item>0_de_issqn</Item>
+  <Item>1_de_issqn</Item>
+  <Item>1_5_de_issqn</Item>
+  <Item>2_de_issqn</Item>
+  <Item>2_5_de_issqn</Item>
+  <Item>3_de_issqn</Item>
+  <Item>3_5_de_issqn</Item>
+  <Item>4_de_issqn</Item>
+  <Item>4_5_de_issqn</Item>
+  <Item>5_de_issqn</Item>
+</List>
+
+<!-- GERAÇÃO DOS TÍTULOS DAS ABAS -->
+<Math>contador = 1</Math>
+<List name="titulos-itens">
+  <Loop list="itens-principais">
+    <Item>Tabela <Get math=contador /> - <Field item="{Get math=contador /}" /></Item>
+    <Math>contador = contador + 1</Math>
+  </Loop>
+</List>
+
+<div class="container-principal">
+  <div class="emolumento-conteudo"><Field content /></div>
+
+  <div class="container-grid">
+    <!-- Ajuste este bloco para buscar o valor condicional do seu projeto -->
+    <Loop acf_group="tabela_1_categoria_1">
+      <Set name="condicional"><Field 0_de_issqn /></Set>
+    </Loop>
+
+    <div class="menu-tabelas-display">
+      <If check="{Get condicional /}">
+        <Loop list="titulos-itens">
+          <button class="bt-menu-tabelas"><Field /></button>
+        </Loop>
+      </If>
+    </div>
+
+    <Math>control = 1</Math>
+    <Math>contagem = 1</Math>
+
+    <div class="tabelas-display">
+      <If check="{Get condicional /}">
+        <Loop list="titulos-itens">
+          <div class="tab{Get math=control /}">
+            <h3><Field /></h3>
+
+            <Set name="grupo-campos"><Format replace=" " with="_"><Field list='itens-principais' item='{Get math=control /}' /></Format></Set>
+            <Set name="item-atual"><Field list='itens-principais' item='{Get math=control /}' /></Set>
+            <Set name="grupo-campos-slug"><Format slug><Get grupo-campos /></Format></Set>
+
+            <ul class="tabelas-lista-links">
+              <Loop list="identificadores-porcentagem">
+                <If check="{Get math=contagem /}" less_than value="11">
+                  <Set name="tabela"><Field /></Set>
+                  <Set name="titulo-link"><Get item-atual /> - <Field list='rotulos-porcentagem' item='{Get math=contagem /}' /></Set>
+
+                  <!-- O nome do grupo deve seguir o padrão: tabela_{numero}_{slug-do-item} -->
+                  <Loop acf_group="tabela_{Get math=control /}_{Get grupo-campos-slug /}">
+                    <Set name="link-tabela"><Field acf_file='{Get tabela /}' field="url" /></Set>
+                    <If check="{Get link-tabela /}">
+                      <li><a href="{Get link-tabela /}" target="_blank"><Get titulo-link /></a></li>
+                    </If>
+                  </Loop>
+
+                  <Math>contagem = contagem + 1</Math>
+                </If>
+              </Loop>
+            </ul>
+          </div>
+
+          <Math>contagem = 1</Math>
+          <Math>control = control+1</Math>
+        </Loop>
+      </If>
+    </div>
+  </div>
+</div>
+
+<!--
+  COMO REUTILIZAR ESTE TEMPLATE:
+  1. Troque os itens de "itens-principais" pelos nomes das categorias do novo projeto.
+  2. Ajuste os rótulos e identificadores de porcentagem conforme a necessidade.
+  3. Altere o bloco "Loop acf_group" para apontar para os grupos corretos do seu ambiente.
+  4. Mantenha a estrutura de containers e classes para preservar o layout.
+-->

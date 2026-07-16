@@ -1,0 +1,27 @@
+<!--Grid de notícias com paginação. Para utilizar sem paginação, remova o elemento PaginateButtons e o atributo "paged" do Loop-->
+<div class="container-grid-noticias">
+    <Loop type="post" category="noticias" orderby="date" order="desc" paged="12">
+        <div class=card-noticia>
+            <div class=thumb-noticia>
+                <Field image />
+            </div><!--thumb-noticia-->
+            <div class=conteudo-card-noticia>
+                <div class=meta-card-noticia>
+                    <p class=date-card-noticia>
+                        <Date format=d/m/Y>
+                            <Field publish_date />
+                        </Date>
+                    </p><a href="{Field url}">
+                        <h4 class=title-card-noticia>
+                            <Field title />
+                        </h4>
+                    </a>
+                </div><!--meta-card-noticia-->
+                <div class=fundo-bt-noticia><a class=bt-card-noticia href="{Field url}">Leia mais</a></div>
+                <!--fundo-bt-noticia-->
+            </div><!--conteudo-->
+        </div><!--card-noticia-->
+    </Loop>
+
+    <PaginateButtons scroll_top=true />
+</div><!--container-grid-noticias-->

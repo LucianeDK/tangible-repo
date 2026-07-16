@@ -1,0 +1,9 @@
+.anterior::before{
+  content: '\f104';
+  font-family: "Font Awesome 5 Free";
+}
+
+.proximo::after{
+  content: ' \f105';
+  font-family: "Font Awesome 5 Free";
+}

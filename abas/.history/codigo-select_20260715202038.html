@@ -1,0 +1,52 @@
+<!--
+  TEMPLATE GENÉRICO PARA CRIAR ABAS A PARTIR DE UMA LISTA
+  Este modelo pode ser reutilizado em outros projetos alterando apenas os itens abaixo.
+-->
+
+<List name="itens-principais">
+  <Item>Categoria 1</Item>
+  <Item>Categoria 2</Item>
+  <Item>Categoria 3</Item>
+</List>
+
+<div class="container-principal">
+  <div class="emolumento-conteudo"><Field content /></div>
+
+  <div class="container-grid">
+    <!-- Ajuste este bloco para buscar o valor condicional do seu projeto -->
+    <Loop acf_group="nome_do_grupo_acf">
+      <Set name="condicional"><Field nome_do_campo_acf /></Set>
+    </Loop>
+
+    <div class="abas-display">
+      <If check="{Get condicional /}">
+        <Loop list="itens-principais">
+          <button class="aba"><Field /></button>
+        </Loop>
+      </If>
+    </div>
+
+    <Math>control = 1</Math>
+
+    <div class="conteudo-aba">
+      <Loop list="itens-principais">
+        <div class="aba{Get math=control /}">
+            <h3><Field /></h3>
+          <p>Conteúdo da aba <Get math=control /></p>
+          <!--Aqui pode ser adicionado o conteúdo ACF-->
+            <Loop acf_group="nome_do_grupo_acf">
+              <Field name="nome_do_campo_acf_{Get math=control /}" />
+            </Loop>
+        </div>
+        <Math>control = control + 1</Math>
+      </Loop>
+    </div>
+  </div>
+</div>
+
+<!--
+  COMO REUTILIZAR ESTE TEMPLATE:
+  1. Troque os itens de "itens-principais" pelos nomes das categorias do novo projeto.
+  2. Substitua o texto de exemplo dentro de cada aba pelo conteúdo desejado.
+  3. Mantenha a estrutura de containers e classes para preservar o layout.
+-->

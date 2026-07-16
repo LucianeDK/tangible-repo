@@ -1,0 +1,85 @@
+<div class=post-corpo>
+    <div class=post-conteudo>
+        <div class=post-cabecalho>
+            <p class="data-post">
+                <Date format=d/m/Y>
+                    <Field publish_date />
+                </Date>
+            </p>
+            <h3 class="post-titulo">
+                <Field title />
+            </h3>
+            <Field image />
+        </div><!--post-cabecalho-->
+        <div class="post-texto">
+            <p class="texto-conteudo">
+                <Field content />
+            </p>
+        </div><!--post-texto-->
+        <Note>Save our query so that it only runs once.</Note>
+        <Set query=postQuery type=post category=current orderby=date order=desc />
+
+        <Note>Save the current post ID</Note>
+        <Set currentID>
+            <Field id />
+        </Set>
+
+        <Note>Create a list of each post ID. This way each post ID is associated with an index</Note>
+        <List postIDs>
+            <Loop query=postQuery>
+                <Item>
+                    <Field id />
+                </Item>
+            </Loop>
+        </List>
+
+        <Note>Loop through our list of post IDs. When we find the current post in the list, we calculate the relative
+            index of the previous and next post ID</Note>
+        <Loop list=postIDs>
+            <If check="{Field}" value="{Get currentID}">
+                <Set nextIndex><Math>
+                        <Get loop=count /> - 1
+                    </Math></Set>
+                <Set prevIndex><Math>
+                        <Get loop=count /> + 1
+                    </Math></Set>
+            </If>
+        </Loop>
+
+        <Note>Now we use the saved indexs to get the post IDs from the list and save them as variables</Note>
+        <Set prevID>
+            <Field list=postIDs item="{Get prevIndex}" />
+        </Set>
+        <Set nextID>
+            <Field list=postIDs item="{Get nextIndex}" />
+        </Set>
+
+        <Note>Finally, we run through our saved post query once more and display the items which match our saved
+            previous and next post IDs</Note>
+        <div class="navegacao-posts">
+            <Loop query=postQuery>
+                <If check="{Field id}" value="{Get prevID}">
+                    <div class="previous">
+                        <a href="{Field url}">
+                            <p class="bt-navegacao anterior"> Anterior</p>
+                        </a>
+                    </div>
+                </If>
+            </Loop>
+            <Loop query=postQuery>
+                <If check="{Field id}" value="{Get nextID}">
+                    <div class="next">
+                        <a href="{Field url}">
+                            <p class="bt-navegacao proximo">Próximo</p>
+                        </a>
+                    </div>
+                </If>
+            </Loop>
+        </div>
+        <!--navegacao-posts-->
+    </div><!--post-conteudo-->
+    <div class=post-ultimas-noticias>
+        <h4 class="titulo-ultimas-noticias">Últimas Publicações</h4>
+        <Template name="loop-ultimas" />
+    </div><!--post-ultimas-noticias-->
+</div>
